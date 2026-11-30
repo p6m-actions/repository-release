@@ -51,6 +51,18 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
+## Customer setup
+
+When `github_token` is not set, this action pushes its release tags and version-line commits as
+the **P6M Ybor GitHub App** (`p6m-ybor[bot]`). If the repository uses GitHub Rulesets that require
+pull requests or block direct pushes, add the app as a bypass entity first, or the push is rejected:
+
+- [Allow P6M Ybor Automation Through Rulesets](https://developer.p6m.dev/docs/setup/scm/github/p6m-ybor-ruleset-bypass)
+
+On that path the calling workflow also needs `id-token: write` so the action can exchange its OIDC
+token for the app credential. When you pass `github_token`, pushes use that token instead and this
+setup does not apply.
+
 ## Inputs
 
 | Input          | Description                                         | Required | Default         |
